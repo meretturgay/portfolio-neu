@@ -26,6 +26,16 @@ video {
     --abstand: 5svh;                        /* Sichtbarer Abstand zwischen den Zahlen */
     --rand: 8svh;                           /* Abstand ganz oben und ganz unten */
     --bild-rand: 3svh;                      /* So viel Abstand hält ein ganzes Bild mindestens zum Bildschirmrand */
+    /* Schriftgrösse für alle Texte: Text in der Ecke, Titel und Projektbeschrieb.
+       Wächst mit dem Fenster, aber nie kleiner als 12px */
+    --text-schrift: max(12px, min(1.77svh, 1vw));
+}
+
+/* Handy und Hochformat: gut lesbare feste Grösse */
+@media (max-width: 1000px), (max-aspect-ratio: 4/3) {
+    :root {
+        --text-schrift: 1rem;
+    }
 }
 
 /* Hält auf beiden Seiten gleich viel Platz für den Scrollbalken frei */
@@ -57,14 +67,10 @@ html {
     margin-bottom: calc(var(--hoehe) * var(--luft-unten) * -1);
 }
 
-.zahl,
-.titel {
+.zahl {
     /* Runde Ziffern sind mit Rundung etwa 0.73-mal so hoch wie die Schriftgrösse */
     font-size: calc(var(--hoehe) / 0.73);
     line-height: 1;
-}
-
-.zahl {
     position: relative;
     z-index: 1;
     display: grid;
@@ -77,32 +83,23 @@ html {
     text-decoration: none;
 }
 
-/* TITEL: erscheint beim Darüberfahren, gleich gross wie die Zahl (titel.js bewegt ihn) */
+/* TITEL: erscheint beim Darüberfahren neben dem Cursor (titel.js bewegt ihn) */
 .titel {
-    position: absolute;
+    position: fixed;
+    z-index: 2;
     top: 0;
-    bottom: 0;
-    /* von der rechten Kante der Zahl bis zum rechten Bildschirmrand */
-    left: calc((100% - var(--breite)) * var(--position) + var(--breite));
-    right: 0;
-    display: grid;
-    align-content: center;
-    overflow-x: clip;
+    left: 0;
+    /* Negativ: weisse Schrift, die vom Hintergrund abgezogen wird. Auf Weiss wird sie schwarz,
+       über einem Bild bekommt sie die umgekehrten Farben des Bildes. */
+    color: #fff;
+    mix-blend-mode: difference;
+    font-size: var(--text-schrift);
+    line-height: 1.35;
     white-space: nowrap;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 250ms ease;
-}
-
-.band {
-    display: flex;
-    width: max-content;
-}
-
-.band span {
-    flex: none;
-    padding-right: 0.4em; /* Lücke, bevor der Titel wieder von vorne beginnt */
-    box-sizing: border-box;
+    transition: opacity 220ms ease;
+    will-change: transform;
 }
 
 .zahl:focus-visible + .titel {
@@ -205,6 +202,7 @@ html {
 
 .projekt-text p {
     flex: none;
+    font-size: var(--text-schrift);
     margin: 0;
     padding-bottom: var(--bild-rand);
     line-height: 1.45;
@@ -265,4 +263,37 @@ html {
 .verwandelt .zahl,
 .verwandelt .zahl + .titel {
     opacity: 0;
+}
+
+/* TEXT ÜBER MICH: steht fest oben rechts in der Ecke, ein Drittel breit, über allen anderen Elementen */
+.ueber-mich {
+    position: fixed;
+    z-index: 3;
+    pointer-events: none; /* Zahlen darunter bleiben anklickbar */
+    top: var(--bild-rand);
+    left: calc(100% * 2 / 3);
+    right: var(--bild-rand);
+    margin: 0;
+    color: #000;
+    font-size: var(--text-schrift);
+    line-height: 1.35;
+    text-align: justify;
+    text-align-last: left; /* letzte Zeile läuft aus */
+    /* Trennungen gegen Löcher: ab 5 Buchstaben, mindestens 2 vor und 2 nach dem Strich */
+    hyphens: auto;
+    hyphenate-limit-chars: 5 2 2;
+    transition: opacity 250ms ease;
+}
+
+/* Blendet aus, wenn sich eine Zahl verwandelt und die Projektseite aufgeht */
+.verwandelt .ueber-mich {
+    opacity: 0;
+}
+
+/* Handy und Hochformat: ein Drittel ist zu schmal, darum steht der Text unter den Zahlen */
+@media (max-width: 1000px), (max-aspect-ratio: 4/3) {
+    .ueber-mich {
+        position: static;
+        margin: 0 var(--bild-rand) var(--rand);
+    }
 }

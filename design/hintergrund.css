@@ -1,0 +1,38 @@
+/* VERSUCH: Beim Darüberfahren erscheint das Bild der Zahl gross im Hintergrund und die Zahl wird weiss.
+   Gilt für Zahlen mit "data-hintergrund" in index.html. Gehört zu funktionen/hintergrund.js. */
+.hintergrund {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease;
+}
+
+.hintergrund.sichtbar {
+    opacity: 1;
+}
+
+.hintergrund img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: none;
+    will-change: transform;
+}
+
+.zahl[data-hintergrund] {
+    transition: opacity 400ms ease, color 220ms ease;
+}
+
+@media (hover: hover) {
+    .zahl[data-hintergrund]:hover {
+        color: #fff;
+    }
+}
+
+/* Beim Klick verschwindet der Hintergrund, damit man die Verwandlung sieht */
+.verwandelt .hintergrund {
+    opacity: 0;
+}

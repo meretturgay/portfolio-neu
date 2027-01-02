@@ -5,17 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Meret Turgay</title>
     <link rel="stylesheet" href="design/style.css" />
+    <link rel="stylesheet" href="design/hintergrund.css" />
 </head>
 <body class="startseite">
 
-    <!-- INHALT: pro Zeile eine Zahl und der Titel, der beim Darüberfahren erscheint -->
+    <!-- INHALT: pro Zeile eine Zahl und der Titel, der beim Darüberfahren neben dem Cursor erscheint -->
     <main>
         <div class="zeile bild-1">
             <a class="zahl" href="projekte/projekt-1.html" aria-label="1 – Schubladen öffnen">1</a>
             <span class="titel" aria-hidden="true">Schubladen öffnen</span>
         </div>
         <div class="zeile bild-2">
-            <a class="zahl" href="projekte/projekt-2.html" aria-label="2 – Just Around the Corner" data-verwandlung>2</a>
+            <a class="zahl" href="projekte/projekt-2.html" aria-label="2 – Just Around the Corner" data-verwandlung data-hintergrund>2</a>
             <span class="titel" aria-hidden="true">Just Around the Corner</span>
         </div>
         <div class="zeile bild-3">
@@ -35,8 +36,12 @@
         </div>
     </main>
 
+    <!-- TEXT ÜBER MICH: bleibt beim Scrollen oben rechts in der Ecke stehen -->
+    <p class="ueber-mich" lang="en">As a graphic designer still in training I take an experimental approach in my work process and my goal is to generate new design ideas in a playful way. It is important to me to work with digital and analogue media, and a key question I ask myself is how I can combine and utilise these two things in different ways.</p>
+
     <script src="funktionen/main.js"></script>
     <script src="funktionen/titel.js"></script>
     <script src="funktionen/verwandlung.js"></script>
+    <script src="funktionen/hintergrund.js"></script>
 </body>
 </html>

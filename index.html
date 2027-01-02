@@ -6,21 +6,37 @@
     <title>Meret Turgay</title>
     <link rel="stylesheet" href="design/style.css" />
 </head>
-<body>
+<body class="startseite">
 
-    <!-- KOPFBEREICH -->
-    <header>
-        <h1>Meret Turgay</h1>
-    </header>
-
-    <!-- INHALT -->
+    <!-- INHALT: pro Zeile eine Zahl und der Titel, der beim Darüberfahren erscheint -->
     <main>
-        <h2>Projekte</h2>
-        <ul>
-            <li><a href="projekte/projekt-1.html">Projekt 1</a></li>
-        </ul>
+        <div class="zeile bild-1">
+            <a class="zahl" href="projekte/projekt-1.html" aria-label="1 – Schubladen öffnen">1</a>
+            <span class="titel" aria-hidden="true">Schubladen öffnen</span>
+        </div>
+        <div class="zeile bild-2">
+            <a class="zahl" href="projekte/projekt-2.html" aria-label="2 – Just Around the Corner" data-verwandlung>2</a>
+            <span class="titel" aria-hidden="true">Just Around the Corner</span>
+        </div>
+        <div class="zeile bild-3">
+            <a class="zahl" href="projekte/projekt-3.html" aria-label="3 – Vom Gerät zur Schrift">3</a>
+            <span class="titel" aria-hidden="true">Vom Gerät zur Schrift</span>
+        </div>
+        <div class="zeile bild-4">
+            <a class="zahl" href="projekte/projekt-4.html" aria-label="4 – 3, 2, 1">4</a>
+            <span class="titel" aria-hidden="true">3, 2, 1</span>
+        </div>
+        <div class="zeile bild-5">
+            <a class="zahl" href="projekte/projekt-5.html" aria-label="5 – Typozine">5</a>
+            <span class="titel" aria-hidden="true">Typozine</span>
+        </div>
+        <div class="zeile bild-6">
+            <a class="zahl" href="projekte/projekt-6.html">6</a>
+        </div>
     </main>
 
     <script src="funktionen/main.js"></script>
+    <script src="funktionen/titel.js"></script>
+    <script src="funktionen/verwandlung.js"></script>
 </body>
 </html>

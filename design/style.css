@@ -18,3 +18,251 @@ video {
     max-width: 100%;
     height: auto;
 }
+
+/* MASSE: gelten für die Startseite und die Projektseiten */
+:root {
+    --hoehe: calc(100svh / 3);              /* Höhe jeder Zahl: ein Drittel des Bildschirms */
+    --breite: calc(var(--hoehe) * 0.79);    /* Platz, den eine Ziffer in der Breite braucht */
+    --abstand: 5svh;                        /* Sichtbarer Abstand zwischen den Zahlen */
+    --rand: 8svh;                           /* Abstand ganz oben und ganz unten */
+    --bild-rand: 3svh;                      /* So viel Abstand hält ein ganzes Bild mindestens zum Bildschirmrand */
+}
+
+/* Hält auf beiden Seiten gleich viel Platz für den Scrollbalken frei */
+html {
+    scrollbar-gutter: stable;
+}
+
+.startseite,
+.projektseite {
+    position: relative;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* STARTSEITE: Zahlen untereinander, in der Breite frei verteilt */
+.startseite main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--abstand);
+    padding: var(--rand) 0;
+}
+
+/* Eine Zeile: links irgendwo die Zahl, rechts davon der Titel */
+.zeile {
+    position: relative;
+    height: var(--hoehe);
+    /* Gleicht aus, dass nicht jede Ziffer ihr Kästchen ganz ausfüllt */
+    margin-top: calc(var(--hoehe) * var(--luft-oben) * -1);
+    margin-bottom: calc(var(--hoehe) * var(--luft-unten) * -1);
+}
+
+.zahl,
+.titel {
+    /* Runde Ziffern sind mit Rundung etwa 0.73-mal so hoch wie die Schriftgrösse */
+    font-size: calc(var(--hoehe) / 0.73);
+    line-height: 1;
+}
+
+.zahl {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-content: center;
+    width: var(--breite);
+    height: var(--hoehe);
+    margin-left: calc((100% - var(--breite)) * var(--position));
+    /* Leerraum über und unter der Ziffer abschneiden */
+    text-box: trim-both cap alphabetic;
+    text-decoration: none;
+}
+
+/* TITEL: erscheint beim Darüberfahren, gleich gross wie die Zahl (titel.js bewegt ihn) */
+.titel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    /* von der rechten Kante der Zahl bis zum rechten Bildschirmrand */
+    left: calc((100% - var(--breite)) * var(--position) + var(--breite));
+    right: 0;
+    display: grid;
+    align-content: center;
+    overflow-x: clip;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 250ms ease;
+}
+
+.band {
+    display: flex;
+    width: max-content;
+}
+
+.band span {
+    flex: none;
+    padding-right: 0.4em; /* Lücke, bevor der Titel wieder von vorne beginnt */
+    box-sizing: border-box;
+}
+
+.zahl:focus-visible + .titel {
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    .zahl:hover + .titel {
+        opacity: 1;
+    }
+}
+
+/* LUFT: leerer Platz über und unter jeder Ziffer, gemessen in Zahlenhöhen.
+   Gilt für Helvetica und muss bei einer anderen Schrift neu gemessen werden. */
+.bild-1 { --luft-oben: 0.016; --luft-unten: 0.029; }
+.bild-2 { --luft-oben: 0.009; --luft-unten: 0.028; }
+.bild-3 { --luft-oben: 0.012; --luft-unten: 0.001; }
+.bild-4 { --luft-oben: 0.012; --luft-unten: 0.027; }
+.bild-5 { --luft-oben: 0.029; --luft-unten: 0.003; }
+.bild-6 { --luft-oben: 0.009; --luft-unten: 0.003; }
+
+/* AUSSCHNITTE: gelten für die Zahl und für das ganze Bild auf der Projektseite.
+   --position: waagrechter Platz der Zahl, 0 = ganz links, 1 = ganz rechts
+   --zoom:     Breite des ganzen Bildes, gemessen in Zahlenhöhen (zwischen 1.8 und 2.4)
+   --links, --oben: wie weit das Bild verschoben ist, gemessen in Zahlenhöhen */
+.bild-1 { --position: 0.57; --zoom: 2.02; --links: -0.267; --oben: -0.13; }
+.bild-2 { --position: 0.24; --zoom: 2.4;  --links: -0.377; --oben: -0.283; }
+.bild-3 { --position: 0.86; --zoom: 1.85; --links: -0.59;  --oben: -0.02; }
+.bild-4 { --position: 0.42; --zoom: 2.2;  --links: -0.519; --oben: -0.216; }
+.bild-5 { --position: 0.1;  --zoom: 2.2;  --links: -0.31;  --oben: -0.2; }
+.bild-6 { --position: 0.7;  --zoom: 2.4;  --links: -0.755; --oben: -0.3; }
+
+/* Die Zahlen sind aus dem Bild ausgeschnitten */
+.zahl {
+    background-image: url("../bilder/tulpen.jpg");
+    background-repeat: no-repeat;
+    background-position: calc(var(--hoehe) * var(--links)) calc(var(--hoehe) * var(--oben));
+    background-size: calc(var(--hoehe) * var(--zoom)) auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* PROJEKTSEITEN: das ganze Bild, an derselben Stelle wie in der Zahl */
+.projektseite {
+    min-height: 100svh;
+}
+
+/* --zahl-oben kommt aus projektseite.js, sonst gilt der Standardplatz ganz oben.
+   min():   höchstens halb so breit und halb so hoch wie der Bildschirm
+   clamp(): das Bild bleibt immer ganz im Bildschirm, mit Abstand zum Rand */
+.ganzes-bild,
+.projekt-text {
+    --format: 3452 / 1930; /* Breite / Höhe der Bilddatei */
+    --bild-breite: min(var(--hoehe) * var(--zoom), 50vw, 50svh * var(--format));
+    --bild-hoehe: calc(var(--bild-breite) / (var(--format)));
+    --bild-y: clamp(
+        var(--bild-rand),
+        var(--zahl-oben, var(--rand)) + var(--hoehe) * var(--oben),
+        100svh - var(--bild-hoehe) - var(--bild-rand)
+    );
+    --bild-x: clamp(
+        var(--bild-rand),
+        (100% - var(--breite)) * var(--position) + var(--hoehe) * var(--links),
+        100% - var(--bild-breite) - var(--bild-rand)
+    );
+}
+
+.ganzes-bild {
+    position: absolute;
+    top: var(--bild-y);
+    left: var(--bild-x);
+    width: var(--bild-breite);
+    max-width: none;
+}
+
+/* PROJEKTTEXT: steht neben dem Bild, auf der Seite mit mehr Platz */
+.projekt-text {
+    --luecke: 2rem;       /* Abstand zwischen Bild und Text */
+    --text-breite: 27rem; /* so breit wird der Text höchstens */
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    animation: einblenden 600ms ease both;
+}
+
+/* Schiebt den Text auf die Höhe des Bildes. Hat er dort nicht genug Platz, rückt er nach oben. */
+.projekt-text::before {
+    content: "";
+    flex: 0 1 var(--bild-y);
+}
+
+.projekt-text h1 {
+    flex: none;
+    margin: 0 0 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.projekt-text p {
+    flex: none;
+    margin: 0;
+    padding-bottom: var(--bild-rand);
+    line-height: 1.45;
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 5; /* nur lange Wörter trennen */
+    text-wrap: pretty;
+}
+
+.text-rechts {
+    --platz: calc(100% - var(--bild-x) - var(--bild-breite) - var(--luecke) - var(--bild-rand));
+    width: min(var(--text-breite), var(--platz));
+    margin-left: calc(var(--bild-x) + var(--bild-breite) + var(--luecke));
+}
+
+.text-links {
+    --platz: calc(var(--bild-x) - var(--luecke) - var(--bild-rand));
+    width: min(var(--text-breite), var(--platz));
+    margin-left: calc(var(--bild-x) - var(--luecke) - min(var(--text-breite), var(--platz)));
+}
+
+/* Schmale Bildschirme und Handy: Text unter dem Bild, die Seite lässt sich scrollen */
+@media (max-width: 1000px), (max-aspect-ratio: 4/3) {
+    .projekt-text {
+        height: auto;
+        width: auto;
+        max-width: 36rem;
+        margin: 0 var(--bild-rand);
+    }
+
+    .projekt-text::before {
+        flex: none;
+        height: calc(var(--bild-y) + var(--bild-hoehe) + var(--luecke));
+    }
+}
+
+@keyframes einblenden {
+    from { opacity: 0; }
+}
+
+/* VERWANDLUNG: Bühne für das Bild, während sich eine Zahl verwandelt (verwandlung.js) */
+.buehne {
+    position: fixed;
+    z-index: 2;
+    inset: 0;
+    overflow: hidden;
+}
+
+.buehne .ganzes-bild {
+    transform-origin: 0 0;
+    will-change: clip-path, transform;
+}
+
+/* Die anderen Zahlen blenden währenddessen aus */
+.zahl {
+    transition: opacity 400ms ease;
+}
+
+.verwandelt .zahl,
+.verwandelt .zahl + .titel {
+    opacity: 0;
+}
